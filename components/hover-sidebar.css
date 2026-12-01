@@ -1,0 +1,22 @@
+.macFinder:has(>.hoverSidebar),.sys-settings:has(>.hoverSidebar),.chat:has(>.hoverSidebar){position:relative;grid-template-columns:60px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.macFinder>.hoverSidebar,.sys-settings>.hoverSidebar,.chat>.hoverSidebar{position:absolute;inset:0 auto 0 0;z-index:6;width:60px;padding:8px;display:block;overflow-x:hidden;overflow-y:auto;box-sizing:border-box;border-right:1px solid var(--border);background:color-mix(in srgb,var(--side) 88%,transparent);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);transition:width .34s cubic-bezier(.22,1,.36,1),box-shadow .34s;scrollbar-width:none}
+.macFinder>.hoverSidebar[data-expanded=true],.sys-settings>.hoverSidebar[data-expanded=true],.chat>.hoverSidebar[data-expanded=true]{width:min(225px,80%);box-shadow:12px 0 32px #06132725,inset -1px 0 #ffffff25}
+.macFinder:has(>.hoverSidebar)>.mfPane,.sys-settings:has(>.hoverSidebar)>.sys-main,.chat:has(>.hoverSidebar)>section{grid-column:2;min-width:0}
+.hoverSidebar .sidebarContents{width:207px}.hoverSidebar .sidebarToggle{display:grid;place-items:center;width:42px;height:36px;margin-bottom:10px;border-radius:10px;color:var(--muted)}
+.hoverSidebar .sidebarToggle:hover{background:var(--hover)}.hoverSidebar .sidebarContents button,.hoverSidebar .sidebarContents a{white-space:nowrap;min-height:34px;max-width:100%;overflow:hidden;text-overflow:ellipsis;border-radius:9px}
+.hoverSidebar[data-expanded=false] .sidebarContents h2{opacity:0}.hoverSidebar .sidebarContents h2{transition:opacity .2s}
+.hoverSidebar .sys-search{width:207px}.hoverSidebar .sys-search svg{flex:none}.hoverSidebar .sys-profile{padding-left:3px}.hoverSidebar .sys-profile img{width:32px;height:32px;flex:none}.hoverSidebar .sys-sidebar{padding:0}
+.chat .hoverSidebar .thread{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px}.chat .hoverSidebar .thread svg,.chat .hoverSidebar .row svg{flex:none}.chat .hoverSidebar .thread span{overflow:hidden;text-overflow:ellipsis}.chat .hoverSidebar .row{width:100%;gap:10px;padding:8px 10px}
+.hoverSidebar .sidebarContents nav{display:block;overflow:visible}.hoverSidebar .sidebarContents nav+nav{margin-top:20px;padding:0;border:0}.hoverSidebar .sidebarContents h2{position:static;width:auto;height:auto;clip-path:none}.hoverSidebar .sidebarContents nav button,.hoverSidebar .sidebarContents nav a{width:100%;display:flex}
+.hoverSidebar::-webkit-scrollbar{display:none}@media(prefers-reduced-motion:reduce){.hoverSidebar,.hoverSidebar *{transition:none!important}}
+.hoverSidebar .sidebarContents{width:100%;min-width:0}
+.hoverSidebar .sidebarContents .sidebarLabel{opacity:1;transition:opacity .16s .12s;white-space:nowrap;flex-shrink:0}
+.hoverSidebar[data-expanded=false] .sidebarContents .sidebarLabel{opacity:0;visibility:hidden;transition:opacity .1s}
+.hoverSidebar .sidebarContents button,.hoverSidebar .sidebarContents a{position:relative;gap:10px;min-width:0}
+.hoverSidebar .sidebarContents button>svg:first-child,.hoverSidebar .sidebarContents a>svg:first-child{width:18px;min-width:18px;flex-shrink:0}
+.hoverSidebar .sidebarContents .sys-search{width:100%;height:30px;overflow:hidden}
+.hoverSidebar[data-expanded=false] .sys-search input{opacity:0}
+.hoverSidebar .sys-search input{transition:opacity .18s;min-width:135px}
+.hoverSidebar .sys-profile{min-height:40px;overflow:hidden}
+.hoverSidebar .sys-sidebar nav button i,.hoverSidebar.sys-sidebar nav button i{flex:none}
+.hoverSidebar .sidebarContents button:focus-visible,.hoverSidebar .sidebarContents a:focus-visible{outline:2px solid #438ff3;outline-offset:-2px}

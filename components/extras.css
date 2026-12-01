@@ -1,0 +1,69 @@
+.extra-calendar, .extra-launchpad {
+  min-height: 100%;
+  color: var(--ink);
+  background: var(--surface);
+}
+.extra-calendar {
+  padding: clamp(16px, 4%, 36px);
+}
+.extra-calendar header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.extra-calendar header > div > span { color: #d1473c; font-weight: 650; }
+.extra-calendar h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 650; line-height: 1.2; }
+.extra-calendar nav { display: flex; gap: 2px; }
+.extra-calendar nav button{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  min-width: 32px;
+  padding: 4px 8px;
+  border-radius: 7px;
+}
+.extra-calendar nav button:hover{ background: var(--hover); }
+.extra-month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-top: 23px;
+}
+.extra-month b { color: var(--muted); font-size: 12px; padding: 5px 2px; text-align: right; }
+.extra-month button {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: clamp(40px, 6vh, 72px);
+  border-top: 1px solid var(--border);
+  padding: 5px 2px;
+}
+.extra-month button:hover { background: var(--hover); }
+.extra-month button[data-other=true] { color: var(--muted); }
+.extra-month button[aria-pressed=true] { background: var(--side); box-shadow: inset 0 0 0 1px var(--border); }
+.extra-month button span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 100%; }
+.extra-month button[aria-current=date] span { background: #cc4135; color: white; }
+.extra-calendar footer { color: var(--muted); padding-top: 12px; border-top: 1px solid var(--border); }
+.extra-launchpad { padding: clamp(20px, 4%, 40px); background: var(--side); }
+.extra-launchpad label {
+  margin: 0 auto 24px;
+  padding: 6px 10px;
+  width: min(100%, 260px);
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--muted);
+}
+.extra-launchpad input { min-width: 0; width: 100%; color: var(--ink); background: transparent; }
+.extra-app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(82px, 1fr)); gap: 12px; }
+.extra-app-grid button { display: flex; flex-direction: column; align-items: center; justify-content: center; justify-self: center; min-width: 80px; padding: 6px; gap: 3px; border-radius: 12px; font-size: 13px; }
+.extra-app-grid button:hover { background: var(--hover); }
+.extra-app-grid img { width: 58px; height: 58px; object-fit: contain; }
+.extra-launchpad p { text-align: center; color: var(--muted); }
+@media (max-width: 540px) {
+  .extra-app-grid { gap: 8px; }
+}

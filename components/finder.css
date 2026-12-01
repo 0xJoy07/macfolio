@@ -1,0 +1,110 @@
+.macFinder {
+  display: grid;
+  grid-template-columns: clamp(146px, 21%, 184px) minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  color: var(--ink);
+  background: var(--surface);
+}
+.mfSidebar {
+  overflow: auto;
+  padding: 18px 9px;
+  background: var(--side);
+  border-right: 1px solid var(--border);
+}
+.mfSidebar nav + nav { margin-top: 23px; }
+.mfSidebar h2 { margin: 0 9px 5px; color: var(--muted); font-size: 11px; font-weight: 650; }
+.mfSidebar button, .mfSidebar a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.mfSidebar [aria-current], .mfToolbar button[aria-pressed="true"], .mfScope button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--ink) 11%, transparent);
+  font-weight: 600;
+}
+.mfSidebar button:hover, .mfSidebar a:hover, .mfToolbar button:enabled:hover, .mfFile:hover, .mfQuickLinks button:hover, .mfAction:hover {
+  background: var(--hover);
+}
+.mfSidebar svg { color: var(--accent); flex: none; }
+.mfSidebar a svg:last-child { margin-left: auto; color: var(--muted); }
+.mfPane { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
+.mfToolbar, .mfStatus, .mfNavControls, .mfModes, .mfScope, .mfFilters, .mfSearch, .mfActions, .mfAction, .mfFacts, .mfFacts span {
+  display: flex; align-items: center;
+}
+.mfToolbar { height: 44px; gap: 11px; border-bottom: 1px solid var(--border); padding: 0 14px; }
+.mfToolbar strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.mfNavControls, .mfModes { gap: 2px; }
+.mfModes { margin-left: auto; }
+.mfToolbar button { display: grid; place-items: center; height: 27px; width: 28px; border-radius: 5px; }
+.mfToolbar button svg { height: 17px; width: 17px; }
+.mfToolbar button:disabled { opacity: .28; }
+.mfScroll { min-height: 0; overflow: auto; }
+.mfOverview, .mfDetail { padding: clamp(18px, 3vw, 34px); }
+.mfIdentity { display: flex; align-items: center; gap: 17px; }
+.mfIdentity img { flex: none; border-radius: 50%; width: clamp(54px, 8vw, 74px); height: auto; aspect-ratio: 1; object-fit: cover; }
+.mfIdentity p, .mfLead { color: var(--muted); }
+.mfOverview h1, .mfDetail h1 { font-size: clamp(24px, 4vw, 35px); line-height: 1.12; font-weight: 650; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.mfIdentity p { margin: 4px 0 0; font-size: 13px; }
+.mfIntro, .mfDetail p { max-width: 62ch; margin: 16px 0; line-height: 1.6; }
+.mfFacts { flex-wrap: wrap; gap: 5px 16px; color: var(--muted); font-size: 12px; }
+.mfFacts span { gap: 5px; }
+.mfFacts svg { width: 14px; height: 14px; }
+.mfOverview h2, .mfDetail h2 { margin: 24px 0 9px; font-size: 16px; font-weight: 650; }
+.mfQuickLinks { border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr)); gap: 0 12px; }
+.mfQuickLinks button { display: flex; gap: 9px; align-items: center; text-align: left; border-bottom: 1px solid var(--border); padding: 12px 4px; }
+.mfQuickLinks svg { width: 18px; color: var(--accent); flex: none; }
+.mfQuickLinks svg:last-child { width: 13px; margin-left: auto; color: var(--muted); }
+.mfQuickLinks span, .mfFile b { font-weight: 600; font-size: 13px; }
+.mfQuickLinks small, .mfFile small { font-size: 11px; color: var(--muted); font-weight: 400; display: block; }
+.mfDirectory { padding: 15px; }
+.mfFilters { gap: 8px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 15px; }
+.mfScope { border-radius: 7px; border: 1px solid var(--border); padding: 2px; }
+.mfScope button { padding: 3px 10px; border-radius: 4px; font-size: 12px; }
+.mfSearch { min-width: 0; gap: 6px; border: 1px solid var(--border); padding: 5px 8px; border-radius: 7px; color: var(--muted); margin-left: auto; }
+.mfSearch input { width: 128px; max-width: 100%; outline: none; background: transparent; font-size: 12px; color: var(--ink); }
+.mfSearch:focus-within { outline: 2px solid var(--accent); }
+.mfLabels, .mfFile { display: grid; grid-template-columns: 32px minmax(0, 1fr) 84px; gap: 8px; align-items: center; }
+.mfLabels { padding: 0 6px 5px; border-bottom: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+.mfLabels span:first-child { grid-column: span 2; }
+.mfFile { width: 100%; padding: 8px 6px; text-align: left; border-radius: 6px; }
+.mfFile:nth-child(even) { background: color-mix(in srgb, var(--side) 65%, transparent); }
+.mfFile:nth-child(even):hover { background: var(--hover); }
+.mfFile img, .mfPdfIcon { width: 31px; height: 31px; object-fit: contain; }
+.mfPdfIcon { color: #d45147; }
+.mfFile b, .mfFile small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mfFile em, .mfEmpty { font-style: normal; font-size: 12px; color: var(--muted); }
+.mfGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(94px, 1fr)); gap: 8px; }
+.mfGrid .mfFile { display: flex; flex-direction: column; gap: 5px; background: transparent; text-align: center; }
+.mfGrid .mfFile:hover { background: var(--hover); }
+.mfGrid .mfFile span { max-width: 100%; }
+.mfGrid .mfFile small, .mfGrid .mfFile em { display: none; }
+.mfGrid img, .mfGrid .mfPdfIcon, .mfRepoIcon { width: 56px; height: 56px; object-fit: contain; }
+.mfGrid .mfFile b { white-space: normal; line-height: 1.25; overflow-wrap: anywhere; }
+.mfEmpty { padding: 25px 5px; }
+.mfResearchImage { width: 100%; height: clamp(95px, 14vh, 150px); object-fit: cover; border-radius: 10px; margin-bottom: 18px; }
+.mfRepoIcon { margin-bottom: 8px; }
+.mfDetail .mfLead { margin: 6px 0 12px; }
+.mfActions { gap: 8px; flex-wrap: wrap; }
+.mfAction { width: fit-content; gap: 5px; color: var(--accent); font-size: 13px; font-weight: 550; border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; }
+.mfDirectory > .mfAction { margin: 18px 0 0; }
+.mfStatus { border-top: 1px solid var(--border); justify-content: space-between; gap: 10px; min-height: 27px; padding: 4px 14px; color: var(--muted); font-size: 11px; }
+@media (max-width: 620px) {
+  .macFinder { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .mfSidebar { display: flex; gap: 6px; overflow-x: auto; padding: 6px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .mfSidebar nav { display: flex; flex: none; gap: 2px; }
+  .mfSidebar nav + nav { margin: 0; padding-left: 5px; border-left: 1px solid var(--border); }
+  .mfSidebar h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mfSidebar button, .mfSidebar a { min-height: 30px; padding: 3px 7px; gap: 4px; font-size: 12px; }
+  .mfToolbar { height: 38px; }
+  .mfDirectory { padding: 10px; }
+  .mfLabels, .mfFile { grid-template-columns: 26px minmax(0, 1fr) 69px; gap: 5px; }
+  .mfSidebar a svg:last-child { display: none; }
+}

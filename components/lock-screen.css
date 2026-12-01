@@ -1,0 +1,103 @@
+.os-login {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: #050608;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-shadow: 0 1px 5px #06263745;
+}
+.os-login:focus{outline:none}.os-session-scene{position:absolute;inset:0}
+.os-lock-touch{position:absolute;inset:0;width:100%;border:0;background:transparent;text-align:center;touch-action:manipulation}
+.os-lock-clock{position:absolute;top:12%;inset-inline:10px}.os-lock-clock p{font-size:clamp(18px,3vw,26px);font-weight:600;margin:0 0 5px}.os-lock-clock time{font-size:clamp(76px,15vw,150px);font-weight:650;line-height:1.1;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.os-lock-hint{position:absolute;bottom:12%;inset-inline:12px;display:flex;flex-direction:column;align-items:center;gap:14px;font-size:13px;color:#eef6ffcc}
+.os-boot,.os-hello{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.os-boot{background:#050608}.os-boot img{width:68px;height:78px;object-fit:contain;filter:brightness(0) invert(1)}.os-boot-track{width:180px;height:4px;background:#ffffff26;border-radius:8px;margin-top:50px;overflow:hidden}.os-boot-track>div{height:100%;background:#f5f7fa;transform:scaleX(0);transform-origin:left;border-radius:8px}
+.os-hello>span{font-family:'Segoe Script','Brush Script MT',cursive;font-style:italic;font-size:clamp(85px,18vw,180px);line-height:1.5;letter-spacing:-.075em;padding:0 30px;font-weight:400}.os-hello p{font-size:14px;letter-spacing:.1em;color:#ffffffb3;margin-top:18px}
+.os-login-wallpaper {
+  position: absolute;
+  inset: -8%;
+  z-index: -1;
+  background: linear-gradient(180deg, #087ed9ac 0%, #087ac8a8 38%, #146e72ac 72%, #152825c4 100%), url("/media/day.jpg") center / cover;
+  filter: blur(32px);
+}
+.os-login-user {
+  position: absolute;
+  inset-inline: 16px;
+  bottom: 44.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.os-login-avatar {
+  box-sizing: border-box;
+  width: clamp(82px, 12vh, 110px);
+  height: clamp(82px, 12vh, 110px);
+  object-fit: cover;
+  border: 4px solid #ffffff52;
+  background: #6e96aa;
+  border-radius: 50%;
+  box-shadow: 0 5px 18px #00263938;
+}
+.os-login-user h1 {
+  margin: 17px 0 15px;
+  color: inherit;
+  font: 600 21px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.os-login button { color: inherit; font-family: inherit; cursor: pointer; }
+.os-login-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 145px;
+  min-height: 42px;
+  border-radius: 999px;
+  border: 1px solid #ffffff4d;
+  background: #ffffff24;
+  box-shadow: 0 3px 9px #0026372e;
+  font-size: 16px;
+  font-weight: 600;
+}
+.os-login-submit:hover, .os-login-power button:hover span { background: #ffffff38; }
+.os-login button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.os-login-user p { margin: 19px 0 0; font-size: 14px; font-weight: 550; color: #d4e6ea; }
+.os-login-power {
+  position: absolute;
+  inset-inline: 0;
+  bottom: max(6.5%, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  gap: clamp(22px, 5vw, 62px);
+}
+.os-login-power button {
+  display: grid;
+  gap: 7px;
+  justify-items: center;
+  width: 58px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.os-login-power button span {
+  display: grid;
+  place-content: center;
+  width: 45px;
+  height: 45px;
+  border: 1px solid #ffffff38;
+  border-radius: 50%;
+  background: #ffffff16;
+}
+.os-login-wake { position: absolute; inset: 0; width: 100%; border: 0; background: #06080c; font-size: 14px; }
+@media (max-height: 540px) {
+  .os-login-user { bottom: 29%; }
+  .os-login-avatar { width: 62px; height: 62px; }
+  .os-login-user h1 { margin: 6px 0 8px; font-size: 18px; }
+  .os-login-user p { margin-top: 7px; }
+  .os-login-power { bottom: max(3%, env(safe-area-inset-bottom)); }
+  .os-login-power button span { width: 34px; height: 34px; }
+}

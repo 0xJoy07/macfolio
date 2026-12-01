@@ -1,0 +1,44 @@
+{
+  "source": "https://data.mendeley.com/datasets/kx9rx8p2mz/1",
+  "license": "CC BY 4.0",
+  "authors": "Sadia Afrin Rimi and Md Jalal Uddin Chowdhury",
+  "changes": "EXIF orientation, RGB conversion, resized to fit 512 pixels, JPEG encoding",
+  "examples": {
+    "bacterial_leaf_blight": {
+      "path": "images/5abade296cd12cd98d411e18a349bbb285ef1085da9c87ec7a19907b0934b528.jpg",
+      "source_path": "Original Images/Bacterial Leaf Blight/309889467_1034938934566619_5421307974573115033_n.jpg",
+      "label": "bacterial_leaf_blight",
+      "sha256": "5abade296cd12cd98d411e18a349bbb285ef1085da9c87ec7a19907b0934b528",
+      "phash": "a6a769c81a721fd1",
+      "group": "6",
+      "split": "val"
+    },
+    "brown_spot": {
+      "path": "images/5005eff1a38118e25d1ba498ed7b7e85c5c355463995499c8e8163af16640bc2.jpg",
+      "source_path": "Original Images/Brown Spot/309953022_725741598999109_8842452746849133819_n.jpg",
+      "label": "brown_spot",
+      "sha256": "5005eff1a38118e25d1ba498ed7b7e85c5c355463995499c8e8163af16640bc2",
+      "phash": "c3877ef45d424ab0",
+      "group": "369",
+      "split": "val"
+    },
+    "healthy": {
+      "path": "images/610c311a0b849b8b642aae77ced1d51376cdc9a01191eec86071ca985c74fb15.jpg",
+      "source_path": "Original Images/Healthy Leaf/IMG20231027082814_01.jpg",
+      "label": "healthy",
+      "sha256": "610c311a0b849b8b642aae77ced1d51376cdc9a01191eec86071ca985c74fb15",
+      "phash": "b19d8b8558923f6c",
+      "group": "707",
+      "split": "val"
+    },
+    "tungro": {
+      "path": "images/10b79a9bb544efde0955a739a7189e538911c7e7ed678ba7eeaa4df47247477e.jpg",
+      "source_path": "Original Images/Tungro Virus/20231027_082950.jpg",
+      "label": "tungro",
+      "sha256": "10b79a9bb544efde0955a739a7189e538911c7e7ed678ba7eeaa4df47247477e",
+      "phash": "d94cb3c2e1fe0217",
+      "group": "962",
+      "split": "val"
+    }
+  }
+}

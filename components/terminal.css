@@ -1,0 +1,68 @@
+.shell-terminal {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #161719;
+  color: #e7e7e8;
+  font: 13px/1.55 "SFMono-Regular", Consolas, monospace;
+}
+.shell-path {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 18px;
+  border-bottom: 1px solid #38393a;
+  background: #222325;
+  color: #d3d4d5;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.shell-path span { color: #99aaa4; }
+.shell-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 20px;
+  overscroll-behavior: contain;
+}
+.shell-guide { margin-bottom: 18px; }
+.shell-guide h2 {
+  margin: 0 0 8px;
+  color: #f1f3f1;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.shell-guide dl { margin: 0; }
+.shell-guide dl > div {
+  display: grid;
+  grid-template-columns: minmax(135px, 26%) 1fr;
+  gap: 12px;
+  padding: 2px 0;
+}
+.shell-guide dt, .shell-prompt { color: #91dcc0; }
+.shell-guide dd { margin: 0; color: #b4b9bb; }
+.shell-entry { margin: 7px 0; overflow-wrap: anywhere; }
+.shell-entry pre {
+  margin: 3px 0 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  color: #cbd0d2;
+}
+.shell-command { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; }
+.shell-command input {
+  flex: 1;
+  min-width: 4em;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  outline: 0;
+  padding: 2px 0;
+  font: inherit;
+  caret-color: #91dcc0;
+}
+.shell-command:focus-within { box-shadow: 0 1px #91dcc04a; }
+@media(max-width: 480px) {
+  .shell-scroll { padding: 12px; }
+  .shell-guide dl > div { grid-template-columns: minmax(96px, 33%) 1fr; gap: 8px; }
+}

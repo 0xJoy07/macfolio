@@ -1,0 +1,141 @@
+{
+  "profile": {
+    "name": "Joy Sengupta",
+    "role": "MERN Stack, Next.js & Python Developer",
+    "location": "Kolkata, India",
+    "github": "https://github.com/0xJoy07",
+    "linkedin": "https://linkedin.com/in/beinggojo",
+    "bio": "I'm Joy Sengupta, a B.Tech CSE (AI & ML) student at Narula Institute of Technology in Kolkata. I build web applications and AI tools with React, Next.js and Python. My work includes streaming search, source-backed fact-checking and code review tools.",
+    "skills": [
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "C",
+      "C++",
+      "Java",
+      "React",
+      "Next.js",
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "Flask",
+      "Tailwind CSS",
+      "MongoDB",
+      "PostgreSQL",
+      "Supabase",
+      "Firebase",
+      "scikit-learn",
+      "TensorFlow",
+      "PyTorch",
+      "Docker",
+      "Git",
+      "Linux",
+      "Postman"
+    ],
+    "timeline": [
+      "Jan 2026 - Mar 2026 | Student Intern, EduSkills",
+      "Jun 2025 - Sep 2025 | Generative AI Intern, AI Wallah",
+      "Smart India Hackathon · Internal top 15 of 50",
+      "Innovexa 2026 · Finalist, 88/100",
+      "VibeForge · Finalist"
+    ],
+    "website": "https://0x-joy07.vercel.app/",
+    "email": "joysengupta521@gmail.com",
+    "education": {
+      "institution": "Narula Institute of Technology",
+      "degree": "B.Tech in Computer Science and Engineering (AI & ML)",
+      "location": "Kolkata, India",
+      "dates": "Aug 2024 - Jul 2028 (expected)"
+    },
+    "languages": [
+      "Bengali",
+      "English",
+      "Hindi"
+    ],
+    "experience": [
+      {
+        "employer": "EduSkills",
+        "title": "Student Intern",
+        "dates": "Jan 2026 - Mar 2026",
+        "detail": "Trained in Google AI/ML and built Python pipelines for academic datasets using pandas, NumPy and scikit-learn, reducing preprocessing time by 30%."
+      },
+      {
+        "employer": "AI Wallah",
+        "title": "Generative AI Intern",
+        "dates": "Jun 2025 - Sep 2025",
+        "detail": "Built React and FastAPI applications that integrated external model APIs. Tested REST endpoints with 20+ Postman cases and resolved 10+ bugs before release."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "purplexity",
+      "name": "Purplexity",
+      "type": "AI search",
+      "desc": "A streaming AI answer engine built with Next.js, Bun and Hono.",
+      "tech": [
+        "Next.js",
+        "Bun",
+        "Hono",
+        "OpenRouter"
+      ],
+      "problem": "An answer engine needs to display tokens progressively while tracking usage across accounts.",
+      "architecture": "Next.js renders streamed answers from a Bun and Hono backend. OpenRouter provides model inference, and Zod validates structured output.",
+      "decision": "Enforce token quotas per account and run the services behind an nginx proxy configured for long-lived server-sent events.",
+      "repo": "https://github.com/0xJoy07/Purplexity",
+      "link": "https://purplexity-chat.vercel.app/",
+      "cta": "Open Purplexity"
+    },
+    {
+      "id": "veyrix",
+      "name": "Veyrix",
+      "type": "AI commerce",
+      "desc": "Conversational shopping with a human at checkout.",
+      "tech": [
+        "Python",
+        "LangGraph",
+        "PostgreSQL"
+      ],
+      "problem": "A shopping assistant needs live prices and stock, while the customer needs control over every purchase.",
+      "architecture": "React shopping interface → Node commerce API → Python agent and Groq. The commerce service owns inventory and orders in PostgreSQL.",
+      "decision": "The agent prepares the cart. The customer confirms purchases and cancellations through dedicated controls. The server checks the order before committing it.",
+      "link": "https://veyrixagent.vercel.app",
+      "cta": "Documentation",
+      "repo": "https://github.com/0xJoy07/Veyrix"
+    },
+    {
+      "id": "verifi",
+      "name": "Verifi",
+      "type": "Multimodal AI",
+      "desc": "Follow a claim from its source to the evidence.",
+      "tech": [
+        "FastAPI",
+        "React",
+        "OpenRouter"
+      ],
+      "problem": "A claim can arrive as a paragraph, a link, or an image. Each format requires different evidence.",
+      "architecture": "A React interface sends requests through an Express gateway to a Python analysis engine. Serper finds sources, Jina reads pages, and vision services inspect images.",
+      "decision": "Separate evidence gathering from assessment so visitors can inspect the material behind a verdict. Built by Joy, Shubhadip, Aranya, and Sayantika.",
+      "repo": "https://github.com/0xJoy07/Verifi",
+      "cta": "Watch demo",
+      "link": "https://drive.google.com/file/d/16nz3pzpogpMFHW1nkNN_XPQNLfgfAbxa/view"
+    },
+    {
+      "id": "vibeforge",
+      "name": "VibeForge",
+      "type": "Developer tools",
+      "desc": "A codebase scanner for the terminal and browser.",
+      "tech": [
+        "TypeScript",
+        "Monaco",
+        "Next.js"
+      ],
+      "problem": "A single code-quality score can hide what needs attention and where the issue lives.",
+      "architecture": "The CLI scans local code. The browser interface accepts a repository or pasted code and displays findings in Monaco.",
+      "decision": "Grade security, AI-generated patterns, code quality, performance, and structure separately. Export HTML or JSON reports for review.",
+      "repo": "https://github.com/0xJoy07/VibeForge",
+      "cta": "Open scanner",
+      "link": "https://vibeforgescanner.vercel.app"
+    }
+  ]
+}
