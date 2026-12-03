@@ -55,7 +55,7 @@ export function Launchpad({ open }: { open: (name: string) => void }) {
         value={query} onChange={e => setQuery(e.target.value)}
         onKeyDown={e => { if (e.key === "Enter" && apps.length === 1) open(apps[0]); }} /></label>
       <div className="extra-app-grid">{apps.map(name => <button key={name} onClick={() => open(name)}>
-        <img src={"/media/" + icons[name] + ".png"} alt="" /><span>{name}</span>
+        <img src={"/media/" + icons[name] + ".webp"} alt="" /><span>{name}</span>
       </button>)}</div>
       {!apps.length && <p role="status">No matching applications.</p>}
     </section>

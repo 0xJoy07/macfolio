@@ -135,7 +135,7 @@ export function Chat() {
         <div className="conversation" role="log" aria-live="polite">
           {!thread?.entries.length && (
             <div className="chatWelcome">
-              <img src="/media/messages.png" alt="" />
+              <img src="/media/messages.webp" alt="" />
               <h2>Ask about Joy</h2>
               <p>
                 Ask about his background, education, experience, skills, projects, or contact details. Answers use his public portfolio.

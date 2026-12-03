@@ -73,6 +73,6 @@ export function Safari({ initial = "", serial=0 }: { initial?: string; serial?:n
   {error && <p role="status">{error}</p>}
   {external ? <div className="safariExternal"><div><Compass size={48} strokeWidth={1.3}/><h1>Open {external}</h1><p>This website doesn’t allow pages to be embedded. Open the live page in a new browser tab.</p><a className="safariExternalButton" href={embeddedUrl} target="_blank" rel="noopener noreferrer">Continue to {external}<ExternalLink size={16}/></a><small>{embeddedUrl}</small></div></div> : embeddedUrl ? <iframe className="safariEmbed" key={embeddedUrl} src={embeddedUrl} title={bookmark?.name || repo?.name || "Website"} referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads" allow="fullscreen"/> : <div className="safariPage"><><Compass size={28}/><h1>Start Page</h1><h2>Favorites</h2><div className="safariFavorites">
     {bookmarks.map(b=><button key={b.name} onClick={()=>navigate(b.url)}><Globe/>{b.name}</button>)}
-    </div><h2>Project bookmarks</h2><div className="safariFavorites">{[...featured.map(p=>p.name),"rice-lens"].map(name=><button key={name} onClick={()=>navigate(name)}><img alt="" src="/media/folder.png"/>{name}</button>)}</div></></div>}
+    </div><h2>Project bookmarks</h2><div className="safariFavorites">{[...featured.map(p=>p.name),"rice-lens"].map(name=><button key={name} onClick={()=>navigate(name)}><img alt="" src="/media/folder.webp"/>{name}</button>)}</div></></div>}
   </div>;
 }

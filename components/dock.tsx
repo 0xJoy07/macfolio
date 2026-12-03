@@ -66,7 +66,7 @@ function Item({
         className="dockImage"
         style={{ scale, transformOrigin: "50% 92%" }}
       >
-        <img src={"/media/" + icons[name] + ".png"} alt="" />
+        <img src={"/media/" + icons[name] + ".webp"} alt="" />
       </motion.span>
       <span className={"dockTip " + (focus ? "shown" : "")}>{name}</span>
       {running && <i />}

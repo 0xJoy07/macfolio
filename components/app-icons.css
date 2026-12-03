@@ -1,4 +1,4 @@
 /* Portrait app icons use the same rounded square silhouette as the dock. */
-.dockImage:has(>img[src="/media/avatar.png"]){display:grid;place-items:center}
-.dockImage>img[src="/media/avatar.png"]{width:92%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:23%;box-shadow:inset 0 1px 0 #ffffff45,0 2px 5px #0003;filter:none}
-.extra-app-grid img[src="/media/avatar.png"],.joySpotlight-results img[src="/media/avatar.png"]{aspect-ratio:1;object-fit:cover;border-radius:23%;box-shadow:0 2px 5px #0002}
+.dockImage:has(>img[src="/media/avatar.webp"]){display:grid;place-items:center}
+.dockImage>img[src="/media/avatar.webp"]{width:92%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:23%;box-shadow:inset 0 1px 0 #ffffff45,0 2px 5px #0003;filter:none}
+.extra-app-grid img[src="/media/avatar.webp"],.joySpotlight-results img[src="/media/avatar.webp"]{aspect-ratio:1;object-fit:cover;border-radius:23%;box-shadow:0 2px 5px #0002}

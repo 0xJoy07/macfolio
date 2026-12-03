@@ -89,7 +89,7 @@ export function Settings({ prefs, update, open, initial }: {
     <HoverSidebar className="sys-sidebar" label="Settings categories">
       <label className="sys-search"><Search size={14} /><input type="search" placeholder="Search settings" aria-label="Search settings" value={query} onChange={e => search(e.target.value)} /></label>
       <button className="sys-profile" aria-label="About Joy" title="About Joy" onClick={() => navigate("About")}>
-        <img src="/media/avatar.png" alt="" /><span className="sidebarLabel"><strong>{profile.name}</strong><small>Portfolio owner</small></span>
+        <img src="/media/avatar.webp" alt="" /><span className="sidebarLabel"><strong>{profile.name}</strong><small>Portfolio owner</small></span>
       </button>
       <nav>{matches.map(({ name, icon: Icon, color }) => <button key={name} aria-label={name} title={name} aria-current={name === panel ? "page" : undefined} onClick={() => navigate(name)}>
         <i style={{ background: color }}><Icon size={14} /></i><span className="sidebarLabel">{name}</span>
@@ -99,7 +99,7 @@ export function Settings({ prefs, update, open, initial }: {
       <header><button aria-label="Back in Settings" disabled={!history.length} onClick={() => { select(history[history.length - 1]); setHistory(history.slice(0, -1)); }}>
         <ChevronLeft size={18} /></button><h1>{panel}</h1></header>
       {panel === "General" && <>
-        <div className="sys-hero"><img src="/media/settings.png" alt="" /><h2>General</h2><p>Manage your JoyOS desktop and system information.</p></div>
+        <div className="sys-hero"><img src="/media/settings.webp" alt="" /><h2>General</h2><p>Manage your JoyOS desktop and system information.</p></div>
         <section className="sys-group">
           <Action onClick={() => navigate("About")} detail="Desktop and portfolio details">About</Action>
           <Action onClick={() => navigate("Date & Time")} detail="Clock format and local time zone">Date &amp; Time</Action>
@@ -114,7 +114,7 @@ export function Settings({ prefs, update, open, initial }: {
       </>}
       {panel === "Wallpaper" && <><h2 className="sys-label">Desktop picture</h2><div className="sys-tiles sys-wallpapers">
         {(["auto", "day", "night"] as const).map(value => <button key={value} aria-pressed={prefs.wallpaper === value} onClick={() => update({ wallpaper: value })}>
-          <span className={"sys-wallpaper " + value}><img src={"/media/" + (value === "auto" ? "day" : value) + ".jpg"} alt=""/></span>
+          <span className={"sys-wallpaper " + value}><img src={"/media/" + (value === "auto" ? "day" : value) + ".webp"} alt=""/></span>
           <span>{value === "auto" ? "Match appearance" : value === "day" ? "Day" : "Night"} {prefs.wallpaper === value && <Check size={14}/>}</span>
         </button>)}</div></>}
       {panel === "Desktop & Dock" && <><h2 className="sys-label">Desktop</h2><section className="sys-group">

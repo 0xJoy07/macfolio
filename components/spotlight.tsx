@@ -107,7 +107,7 @@ export function Spotlight({open, project, dismiss}: {
         {showResults && results.map((item, index) => <button type="button" role="option"
           tabIndex={-1} id={listId + index} key={item.kind + item.name} aria-selected={active === index}
           onPointerMove={() => setActive(index)} onClick={() => launch(item)}>
-          <img src={"/media/" + item.icon + ".png"} alt="" /><span>{item.name}</span><small>{item.kind}</small>
+          <img src={"/media/" + item.icon + ".webp"} alt="" /><span>{item.name}</span><small>{item.kind}</small>
         </button>)}
       </div>
       {showResults && !results.length && <p className="joySpotlight-empty" role="status">No matches for “{query.trim()}”</p>}

@@ -105,7 +105,7 @@ export function Finder({ initial = "Overview", open }: { initial?: string; open:
       <div className="mfScroll" key={current}>
         {current === "Overview" && <div className="mfOverview">
           <div className="mfIdentity">
-            <img src="/media/avatar.png" alt="" width={74} height={74} />
+            <img src="/media/avatar.webp" alt="" width={74} height={74} />
             <div><h1>{profile.name}</h1><p>{profile.role}</p></div>
           </div>
           <p className="mfIntro">{profile.bio}</p>
@@ -131,7 +131,7 @@ export function Finder({ initial = "Overview", open }: { initial?: string; open:
           {view === "list" && <div className="mfLabels"><span>Name</span><span>Kind</span></div>}
           <div className={"mfFiles " + (view === "icons" ? "mfGrid" : "")}>
             {results.map(item => <button key={item.name} className="mfFile" onClick={() => visit(item.target)}>
-              {item.target === "Résumé" ? <FileText className="mfPdfIcon" /> : <img src="/media/folder.png" alt="" />}
+              {item.target === "Résumé" ? <FileText className="mfPdfIcon" /> : <img src="/media/folder.webp" alt="" />}
               <span><b>{item.name}</b>{item.subtitle && <small>{item.subtitle}</small>}</span><em>{item.kind}</em>
             </button>)}
           </div>
@@ -139,7 +139,7 @@ export function Finder({ initial = "Overview", open }: { initial?: string; open:
           {results.some(item => item.target === "Résumé") && <a className="mfAction" href="/resume.pdf" download="Joy-Sengupta-Resume.pdf"><ArrowDownToLine size={15} />Download résumé</a>}
         </div>}
         {current === "Research" && <article className="mfDetail">
-          <img className="mfResearchImage" src="/media/leaf.jpg" alt="Rice leaf from the disease classification dataset" />
+          <img className="mfResearchImage" src="/media/leaf.webp" alt="Rice leaf from the disease classification dataset" />
           <h1>Rice Lens</h1><p className="mfLead">Rice leaf disease classification</p>
           <p>{riceStatus}</p>
           <div className="mfActions">
@@ -148,7 +148,7 @@ export function Finder({ initial = "Overview", open }: { initial?: string; open:
           </div>
         </article>}
         {repo && <article className="mfDetail">
-          <img className="mfRepoIcon" src="/media/folder.png" alt="" />
+          <img className="mfRepoIcon" src="/media/folder.webp" alt="" />
           <h1>{repo.name}</h1><p className="mfLead">{projectDescription(repo)}</p>
           {repo.languages.length > 0 && <p><b>Languages</b><br />{repo.languages.join(" · ")}</p>}
           {study && <><h2>Architecture</h2><p>{study.architecture}</p></>}

@@ -8,6 +8,7 @@
 * {
   box-sizing: border-box;
 }
+.desktop[data-theme-switching],.desktop[data-theme-switching] *,.desktop[data-theme-switching] *::before,.desktop[data-theme-switching] *::after{transition:none!important}
 /* Shared scrollbars, including application panes and floating panels. */
 :root{--scroll-thumb:rgb(87 105 129 / .38);--scroll-hover:rgb(64 93 133 / .65)}
 .night{--scroll-thumb:rgb(187 206 231 / .35);--scroll-hover:rgb(206 224 247 / .65)}
@@ -98,10 +99,10 @@ img {
 }
 .wallpaper,
 .nightWallpaper {
-  background: center/cover no-repeat url("/media/day.jpg");
+  background: center/cover no-repeat url("/media/day.webp");
 }
 .nightWallpaper {
-  background-image: url("/media/night.jpg");
+  background-image: url("/media/night.webp");
   opacity: 0;
   transition: opacity 0.65s ease;
 }
@@ -516,7 +517,7 @@ img {
   border-radius: 14px;
   background:
     linear-gradient(90deg, #122a21ed, #14352abf 54%, #15382b44),
-    url("/media/leaf.jpg") center 52% / cover,
+    url("/media/leaf.webp") center 52% / cover,
     #365e47;
   min-height: 139px;
   display: flex;

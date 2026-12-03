@@ -246,7 +246,7 @@ export function DesktopChrome({ front, running, now, prefs, update, open, action
       if(e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu("");
     }}>
       <nav aria-label="Desktop menus" className="os-menu-side">
-        {button("Apple",<img src="/media/apple.png" alt="" />)}
+        {button("Apple",<img src="/media/apple.webp" alt="" />)}
         {button("Application menu",<b>{front || "Finder"}</b>,"os-app-menu")}
         {chosenMenus.map(n=>button(n,n,"os-standard-menu"))}
         {button("Menus",<><span>Menus</span><ChevronDown/></>,"os-small-menu")}
@@ -265,7 +265,7 @@ export function DesktopChrome({ front, running, now, prefs, update, open, action
         {(menu==="Recent Items" || menu==="Force Quit") && <><button className="os-menu-item" onClick={()=>setMenu("Apple")}>‹ Apple menu</button>{!menus[menu].length && <small>No windows to display</small>}</>}
         {menu==="Network" && <><h2>Network</h2><p className="os-network-info">{online?<Wifi/>:<WifiOff/>}{online?"Browser is online":"Browser is offline"}</p></>}
         {menu==="Date and Time" && <div className="os-notifications"><div className="os-n-head"><strong>Notification Center <b>{notifications.length}</b></strong><button disabled={!notifications.length} onClick={()=>setNotifications([])}>Clear All</button><button aria-pressed={focusMode} onClick={()=>setFocusMode(!focusMode)}>Focus</button></div>
-          {notifications.map(n=><motion.article layout={!!(!reduced)} key={n.id}><div><strong>{n.title}</strong><small>{(now?.getTime()||n.time)-n.time<60000?"Just now":Math.floor(((now?.getTime()||n.time)-n.time)/60000)+" min ago"}</small><button aria-label={"Dismiss "+n.title} onClick={()=>setNotifications(items=>items.filter(i=>i.id!==n.id))}>×</button></div><p>{n.message}</p></motion.article>)}
+          <AnimatePresence initial={false}>{notifications.map(n=><motion.article layout="position" key={n.id} initial={{opacity:0,y:-8}} animate={{opacity:1,y:0,height:"auto",marginTop:4,marginBottom:4,paddingTop:10,paddingBottom:10}} exit={{opacity:0,x:reduced?0:32,height:0,marginTop:0,marginBottom:0,paddingTop:0,paddingBottom:0,borderWidth:0}} style={{overflow:"hidden"}} transition={{duration:reduced?0:.22,ease:"easeOut"}}><div><strong>{n.title}</strong><small>{(now?.getTime()||n.time)-n.time<60000?"Just now":Math.floor(((now?.getTime()||n.time)-n.time)/60000)+" min ago"}</small><button aria-label={"Dismiss "+n.title} onClick={()=>setNotifications(items=>items.filter(i=>i.id!==n.id))}>×</button></div><p>{n.message}</p></motion.article>)}</AnimatePresence>
           {!notifications.length && <p className="os-n-empty">No notifications</p>}
         </div>}
       </motion.div>}

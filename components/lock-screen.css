@@ -19,7 +19,7 @@
   position: absolute;
   inset: -8%;
   z-index: -1;
-  background: linear-gradient(180deg, #087ed9ac 0%, #087ac8a8 38%, #146e72ac 72%, #152825c4 100%), url("/media/day.jpg") center / cover;
+  background: linear-gradient(180deg, #087ed9ac 0%, #087ac8a8 38%, #146e72ac 72%, #152825c4 100%), url("/media/day.webp") center / cover;
   filter: blur(32px);
 }
 .os-login-user {

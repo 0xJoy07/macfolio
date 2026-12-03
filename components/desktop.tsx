@@ -198,6 +198,8 @@ export default function Desktop() {
   const [sleeping, setSleeping] = useState(false);
   const [ready, setReady] = useState(false);
   const [prefs, setPrefs] = useState<Prefs>(defaultPrefs);
+  const themeFrame=useRef(0);
+  useEffect(()=>()=>cancelAnimationFrame(themeFrame.current),[]);
   const [now, setNow] = useState<Date|null>(null);
   const [windows, setWins] = useState<Win[]>([]);
   const [spotlight, spot] = useState(false);
@@ -226,7 +228,17 @@ export default function Desktop() {
   useEffect(()=>{
     if(ready) try{localStorage.setItem("joyos-preferences",JSON.stringify(prefs));localStorage.setItem("joyos-theme",prefs.dark?"dark":"light")}catch{}
   },[prefs,ready]);
-  function update(patch:Partial<Prefs>){setPrefs(prev=>({...prev,...patch}));}
+  function update(patch:Partial<Prefs>){
+    if(patch.dark!==undefined && patch.dark!==prefs.dark){
+      const desktop=document.querySelector('.desktop');
+      desktop?.setAttribute('data-theme-switching','');
+      cancelAnimationFrame(themeFrame.current);
+      themeFrame.current=requestAnimationFrame(()=>{
+        themeFrame.current=requestAnimationFrame(()=>desktop?.removeAttribute('data-theme-switching'));
+      });
+    }
+    setPrefs(prev=>({...prev,...patch}));
+  }
   function unlock(){lock(false);setRestarting(false);}
   function relock(){lock(true);spot(false);setRestarting(false);}
   function open(request:string) {
@@ -303,7 +315,7 @@ export default function Desktop() {
   return <MotionConfig reducedMotion={prefs.reducedMotion?"always":"user"} transition={spring}>
     <main className={"desktop "+(prefs.dark?"night":"day")} data-wallpaper={wallpaper}>
       <div className="wallpaper"/><div className="nightWallpaper"/>{!prefs.reducedMotion && <Ambient/>}
-      <motion.div className="desktopSession" initial={false} animate={{opacity:locked?0:1,scale:locked&&!prefs.reducedMotion?1.035:1,filter:locked&&!prefs.reducedMotion?"blur(8px)":"blur(0px)"}} transition={{duration:prefs.reducedMotion?.12:.8,ease:[.22,1,.36,1]}} style={{pointerEvents:locked?"none":"auto"}} onClickCapture={e=>{
+      <motion.div className="desktopSession" initial={false} animate={{opacity:locked?0:1,scale:locked&&!prefs.reducedMotion?1.035:1,filter:locked&&!prefs.reducedMotion?"blur(8px)":"none"}} transition={{duration:prefs.reducedMotion?.12:.8,ease:[.22,1,.36,1]}} style={{pointerEvents:locked?"none":"auto"}} onClickCapture={e=>{
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
         const link = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
         if (!link || link.hasAttribute("download") || link.closest(".safariApp")) return;
@@ -314,7 +326,7 @@ export default function Desktop() {
         if (bookmark || repo) { e.preventDefault(); open("Safari:"+(bookmark || repo!.name)); }
       }} inert={locked} aria-hidden={locked}>
         <DesktopChrome front={front?.name??null} running={windows.map(w=>w.name)} now={now} prefs={prefs} update={update} open={open} action={action} activity={activity.text} activityId={activity.id} locked={locked}/>
-        <div className="shortcuts">{["Repositories","Research","Downloads"].map(n=><button key={n} onClick={()=>open(n)}><img src="/media/folder.png" alt=""/>{n}</button>)}</div>
+        <div className="shortcuts">{["Repositories","Research","Downloads"].map(n=><button key={n} onClick={()=>open(n)}><img src="/media/folder.webp" alt=""/>{n}</button>)}</div>
         <AnimatePresence>{windows.map((w,i)=><WindowFrame key={w.name} win={w} z={10+i} reducedMotion={prefs.reducedMotion} focus={()=>focus(w.name)} change={a=>change(w.name,a)}>{content(w.name)}</WindowFrame>)}</AnimatePresence>
         <AnimatePresence>{!front?.full && <Dock key="desktop-dock" open={open} running={windows.map(w=>w.name)} magnify={prefs.magnify&&!prefs.reducedMotion}/>}</AnimatePresence>
         {spotlight&&!locked && <Spotlight open={open} project={openProject} dismiss={()=>spot(false)}/>}

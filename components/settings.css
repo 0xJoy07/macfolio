@@ -63,7 +63,7 @@
 .sys-preview-window i:nth-child(3) { background: #61bd61; }
 .sys-wallpaper { position: relative; border: 0; }
 .sys-wallpaper img { width: 100%; height: 100%; object-fit: cover; }
-.sys-wallpaper.auto::after { content: ""; position: absolute; inset: 0; background: center/cover url("/media/night.jpg"); clip-path: polygon(64% 0,100% 0,100% 100%,36% 100%); }
+.sys-wallpaper.auto::after { content: ""; position: absolute; inset: 0; background: center/cover url("/media/night.webp"); clip-path: polygon(64% 0,100% 0,100% 100%,36% 100%); }
 .sys-clock { display: grid; justify-items: center; margin: 20px 0; }
 .sys-clock time { font-size: clamp(24px,4vw,40px); letter-spacing: -.045em; font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (max-width: 620px) {
