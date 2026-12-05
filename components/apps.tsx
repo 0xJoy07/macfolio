@@ -1,17 +1,16 @@
 "use client";
-import {useState} from "react";
+import {useRef, useState} from "react";
 import {profile} from "@/lib/projects";
+import DartSendButton from "@/components/ui/dart-send-button";
 export function Mail() {
+ const formRef = useRef<HTMLFormElement>(null);
   const [status, set] = useState(""),
     [sending, busy] = useState(false);
-  return (
-    <form
-      className="paper mail"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        if (sending) return;
-        const form = e.currentTarget;
-        busy(true);
+  const send = async () => {
+ const form = formRef.current;
+ if (!form || sending || !form.reportValidity()) return false;
+ set("");
+ busy(true);
         try {
           const r = await fetch("/api/contact", {
             method: "POST",
@@ -20,16 +19,17 @@ export function Mail() {
           });
           if (!r.ok) throw Error();
           form.reset();
-          set("Message sent.");
+          return true;
         } catch {
           set(
             "Delivery is unavailable. Your draft is still here. You can also contact Joy on LinkedIn.",
           );
+          return false;
         } finally {
           busy(false);
         }
-      }}
-    >
+  };
+ return (<form ref={formRef} className="paper mail" onSubmit={e => e.preventDefault()}>
       <h1>New message</h1>
       <p>
         To <strong>Joy Sengupta</strong>
@@ -46,9 +46,7 @@ export function Mail() {
         Message
         <textarea name="message" rows={5} required maxLength={3000} />
       </label>
-      <button className="primary" disabled={sending}>
-        {sending ? "Sending…" : "Send message"}
-      </button>
+      <DartSendButton onSend={send} />
       <p role="status">{status}</p>
       {status.includes("unavailable") && (
         <a href={profile.linkedin}>Open LinkedIn ↗</a>
