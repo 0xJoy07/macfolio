@@ -9,7 +9,8 @@
     "start": "next start",
     "projects:sync": "node scripts/sync-projects.mjs",
     "build:cloudflare": "opennextjs-cloudflare build",
-    "deploy": "wrangler deploy",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "deploy:cloudflare": "opennextjs-cloudflare deploy",
     "preview:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare preview"
   },
   "dependencies": {

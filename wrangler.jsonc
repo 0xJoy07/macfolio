@@ -12,6 +12,5 @@
     { "binding": "WORKER_SELF_REFERENCE", "service": "macfolio" }
   ],
   "images": { "binding": "IMAGES" },
-  "observability": { "enabled": true },
-  "build": { "command": "npm run build:cloudflare" }
+  "observability": { "enabled": true }
 }
